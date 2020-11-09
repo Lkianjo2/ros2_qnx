@@ -11,52 +11,52 @@ start=$(date +%s.%N)
 
 cd src
 
-cd apr
+cd apr_vendor
 ./build.sh
 
-cd ../apr-util
+cd ../apr_util_vendor
 ./build.sh
 
-cd ../log4cxx
+cd ../log4cxx_vendor
 ./build.sh
 
-cd ../libxslt
+cd ../libxslt_vendor
 ./build.sh
 
-cd ../lxml
+cd ../lxml_vendor
 ./build.sh
 
-cd ../asio
+cd ../asio_vendor
 ./build.sh
 
-cd ../memory
+cd ../memory_vendor
 ./build.sh
 
-cd ../libpng16
+cd ../libpng16_vendor
 ./build.sh
 
-cd ../opencv
+cd ../opencv_vendor
 ./build.sh
 
-cd ../eigen3
+cd ../eigen3_vendor
 ./build.sh
 
-cd ../bullet3
+cd ../bullet3_vendor
 ./build.sh
 
-cd ../netifaces
+cd ../netifaces_vendor
 ./build.sh
 
-cd ../tinyxml2
+cd ../tinyxml2_vendor
 ./build.sh
 
-cd ../numpy
+cd ../numpy_vendor
 ./build.sh
 
-cd ../yaml-cpp
+cd ../yaml_cpp_vendor
 ./build.sh
 
-cd ../pybind11
+cd ../pybind11_vendor
 ./build.sh
 
 duration=$(echo "$(date +%s.%N) - $start" | bc)

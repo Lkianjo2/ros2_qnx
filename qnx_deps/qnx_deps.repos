@@ -1,65 +1,65 @@
 repositories:
   apr:
     type: git
-    url: https://github.com/asobhy-qnx/apr.git
+    url: https://gitlab.com/qnx/ros2/apr_vendor.git
     version: master
   apr-util:
     type: git
-    url: https://github.com/asobhy-qnx/apr-util.git
+    url: https://gitlab.com/qnx/ros2/apr_util_vendor.git
     version: master
   asio:
     type: git
-    url: https://github.com/asobhy-qnx/asio.git
+    url: https://gitlab.com/qnx/ros2/asio_vendor.git
     version: master
   bullet3:
     type: git
-    url: https://github.com/asobhy-qnx/bullet3.git
+    url: https://gitlab.com/qnx/ros2/bullet3_vendor.git
     version: master
   eigen3:
     type: git
-    url: https://github.com/asobhy-qnx/eigen3.git
+    url: https://gitlab.com/qnx/ros2/eigen3_vendor.git
     version: master
   libpng16:
     type: git
-    url: https://github.com/asobhy-qnx/libpng16.git
+    url: https://gitlab.com/qnx/ros2/libpng16_vendor.git
     version: master
   libxslt:
     type: git
-    url: https://github.com/asobhy-qnx/libxslt.git
+    url: https://gitlab.com/qnx/ros2/libxslt_vendor.git
     version: master
   log4cxx:
     type: git
-    url: https://github.com/asobhy-qnx/log4cxx.git
+    url: https://gitlab.com/qnx/ros2/log4cxx_vendor.git
     version: master
   lxml:
     type: git
-    url: https://github.com/asobhy-qnx/lxml.git
+    url: https://gitlab.com/qnx/ros2/lxml_vendor.git
     version: master
   memory:
     type: git
-    url: https://github.com/asobhy-qnx/memory.git
+    url: https://gitlab.com/qnx/ros2/foonathan_memory_vendor.git
     version: master
   netifaces:
     type: git
-    url: https://github.com/asobhy-qnx/netifaces.git
+    url: https://gitlab.com/qnx/ros2/netifaces_vendor.git
     version: master
   numpy:
     type: git
-    url: https://github.com/asobhy-qnx/numpy.git
+    url: https://gitlab.com/qnx/ros2/numpy_vendor.git
     version: master
   opencv:
     type: git
-    url: https://github.com/asobhy-qnx/opencv.git
+    url: https://gitlab.com/qnx/ros2/opencv_vendor.git
     version: master
   tinyxml2:
     type: git
-    url: https://github.com/asobhy-qnx/tinyxml2.git
+    url: https://gitlab.com/qnx/ros2/tinyxml2_vendor.git
     version: master
   yaml-cpp:
     type: git
-    url: https://github.com/asobhy-qnx/yaml-cpp.git
-    version: main
+    url: https://gitlab.com/qnx/ros2/yaml_cpp_vendor.git
+    version: master
   pybind11:
     type: git
-    url: https://github.com/asobhy-qnx/pybind11-qnx.git
-    version: main
+    url: https://gitlab.com/qnx/ros2/pybind11_vendor.git
+    version: master

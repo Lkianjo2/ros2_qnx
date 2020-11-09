@@ -29,7 +29,7 @@ cd ../lxml_vendor
 cd ../asio_vendor
 ./build.sh
 
-cd ../memory_vendor
+cd ../foonathan_memory_vendor
 ./build.sh
 
 cd ../libpng16_vendor

@@ -37,6 +37,8 @@ build(){
             -DTARGET_INSTALL_DIR="/opt/ros/${ROS2DIST}"
 }
 
+export STDLIB=libc++
+
 # Set this variable according to the path of package on target
 ROS2_PACKAGE_TARGET_INSTALL_PATH=/opt/ros/${ROS2DIST}
 
@@ -58,19 +60,6 @@ else
     echo "invalid $CPU please set arch to one of the following x86_64, armv7, or aarch64 or unset arch to build all platforms"
     exit 1
 fi
-
-	# The three variables below are patched according to the installation of ros2 on target and the installation of the current package on target
-    # Patching the scripts is done during the build process for convenience but can also be done on target if user chooses to do so
-    # _colcon_prefix_chain_sh_COLCON_CURRENT_PREFIX --> package path on target
-    # COLCON_CURRENT_PREFIX --> ros2 path on target
-    # _colcon_prefix_sh_COLCON_CURRENT_PREFIX --> package path on target
-
-    # setup.sh
-#    grep -rl --include setup.sh "_colcon_prefix_chain_sh_COLCON_CURRENT_PREFIX=" install/ | xargs sed -i "s|_colcon_prefix_chain_sh_COLCON_CURRENT_PREFIX=/.*$|_colcon_prefix_chain_sh_COLCON_CURRENT_PREFIX=${ROS2_PACKAGE_TARGET_INSTALL_PATH}|g"
-#    grep -rl --include setup.sh "COLCON_CURRENT_PREFIX=\"/" install/ | xargs sed -i 's|COLCON_CURRENT_PREFIX="/.*$|COLCON_CURRENT_PREFIX=\"${ROS2_PACKAGE_TARGET_INSTALL_PATH}\"|g'
-    # local_setup.sh
-#    grep -rl --include local_setup.sh "_colcon_prefix_sh_COLCON_CURRENT_PREFIX=\"/" install/ | xargs sed -i "s|_colcon_prefix_sh_COLCON_CURRENT_PREFIX=\"/.*\"|_colcon_prefix_sh_COLCON_CURRENT_PREFIX=\"${ROS2_PACKAGE_TARGET_INSTALL_PATH}\"|g"
-#    grep -rl --include local_setup.sh "AMENT_CURRENT_PREFIX:=\"/" install/ | xargs sed -i "s|AMENT_CURRENT_PREFIX:=\"/.*\"|AMENT_CURRENT_PREFIX:=\"${ROS2_PACKAGE_TARGET_INSTALL_PATH}\"|g"
 
 duration=$(echo "$(date +%s.%N) - $start" | bc)
 execution_time=`printf "%.2f seconds" $duration`

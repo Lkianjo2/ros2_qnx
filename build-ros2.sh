@@ -27,12 +27,11 @@ build(){
     export CPUVARDIR CPUVAR
     export ARCH=${CPU}
 
-    colcon --log-level 8 build --merge-install --cmake-force-configure \
+    colcon build --merge-install --cmake-force-configure \
         --build-base=build/${CPUVARDIR} \
         --install-base=install/${CPUVARDIR} \
         --cmake-args \
             -DCMAKE_TOOLCHAIN_FILE="${PWD}/platform/qnx.nto.toolchain.cmake" \
-            -DCMAKE_VERBOSE_MAKEFILE:BOOL="ON" \
             -DBUILD_TESTING:BOOL="OFF" \
             -DCMAKE_BUILD_TYPE="Release" \
             -DTARGET_INSTALL_DIR="/opt/ros/${ROS2DIST}"

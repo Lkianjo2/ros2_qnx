@@ -34,7 +34,8 @@ build(){
             -DCMAKE_TOOLCHAIN_FILE="${PWD}/platform/qnx.nto.toolchain.cmake" \
             -DBUILD_TESTING:BOOL="OFF" \
             -DCMAKE_BUILD_TYPE="Release" \
-            -DTARGET_INSTALL_DIR="/opt/ros/${ROS2DIST}"
+            -DTARGET_INSTALL_DIR="/opt/ros/${ROS2DIST}" \
+			-DTHIRDPARTY=ON
 }
 
 export STDLIB=libc++

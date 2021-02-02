@@ -48,8 +48,7 @@ if [ ! -d "${QNX_TARGET}" ]; then
 fi
 
 #CPUS=("aarch64" "x86_64" "armv7")
-#CPUS=("aarch64" "x86_64")
-CPUS=("aarch64")
+CPUS=("aarch64" "x86_64")
 if [ -z "$CPU" ]; then
     for CPU in ${CPUS[@]}; do
         build

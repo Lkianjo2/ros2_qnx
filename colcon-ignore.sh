@@ -24,3 +24,13 @@ touch src/ros2/demos/pendulum_control/COLCON_IGNORE
 
 echo 'Ignoring pybind11_vendor'
 touch src/ros2/pybind11_vendor/COLCON_IGNORE
+
+echo 'Ignoring foonathan_vendor'
+touch src/eProsima/foonathan_memory_vendor/COLCON_IGNORE
+
+echo 'Ignoring tinyxml2_vendor'
+touch src/ros2/tinyxml2_vendor/COLCON_IGNORE
+
+echo 'Ignoring yaml_cpp_vendor'
+touch src/ros2/yaml_cpp_vendor/COLCON_IGNORE
+

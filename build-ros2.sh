@@ -34,8 +34,7 @@ build(){
             -DCMAKE_TOOLCHAIN_FILE="${PWD}/platform/qnx.nto.toolchain.cmake" \
             -DBUILD_TESTING:BOOL="OFF" \
             -DCMAKE_BUILD_TYPE="Release" \
-            -DTARGET_INSTALL_DIR="/opt/ros/${ROS2DIST}" \
-			-DTHIRDPARTY=ON
+	    -DTHIRDPARTY=ON
 }
 
 export STDLIB=libc++
@@ -43,14 +42,14 @@ export STDLIB=libc++
 # Set this variable according to the path of package on target
 ROS2_PACKAGE_TARGET_INSTALL_PATH=/opt/ros/${ROS2DIST}
 
-
 if [ ! -d "${QNX_TARGET}" ]; then
     echo "QNX_TARGET is not set. Exiting..."
     exit 1
 fi
 
 #CPUS=("aarch64" "x86_64" "armv7")
-CPUS=("aarch64" "x86_64")
+#CPUS=("aarch64" "x86_64")
+CPUS=("aarch64")
 if [ -z "$CPU" ]; then
     for CPU in ${CPUS[@]}; do
         build

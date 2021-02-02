@@ -7,10 +7,6 @@ repositories:
     type: git
     url: https://gitlab.com/qnx/ros2/apr_util_vendor.git
     version: master
-  asio_vendor:
-    type: git
-    url: https://gitlab.com/qnx/ros2/asio_vendor.git
-    version: master
   bullet3_vendor:
     type: git
     url: https://gitlab.com/qnx/ros2/bullet3_vendor.git

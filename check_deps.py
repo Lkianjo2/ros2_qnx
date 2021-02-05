@@ -76,34 +76,49 @@ def scan_file(path, verbose):
 def path_valid_check(verbose):
    provided_path = False
    if (len(sys.argv) <= 1):
-      print("ERROR: No src path provided. Please include command line argument --path=<insert src path>")
+      print("usage: check_deps.py [-h] [--path=] [-v]")
+      print("check_deps.py: error: No src path provided. Please include command line argument --path=<insert src path>")
       return 1
    for index in range(1, (len(sys.argv))):
       src_path = sys.argv[index]
-      if src_path != "-v":
-         if (not src_path.startswith('--path=') and src_path != "-v"):
-            print("ERROR: " + src_path + " is an invalid command line argument. Please use --path=<insert src path>")
+      if src_path != "-v" and src_path != "-h":
+         if (not src_path.startswith('--path=')):
+            print("usage: check_deps.py [-h] [--path=] [-v]")
+            print("check_deps.py: error: Unrecognized argument: " + src_path)
             return 1
 
+         #get proper path format
          src_path = src_path[len("--path="):]
          if src_path.endswith("/"):
             src_path = src_path[:-1]
                
          if (not os.path.exists(src_path)):
-            print("ERROR: " + src_path + " does not exist. Please include the entire path (pwd) or check if path exists in current directory.")
+            print("usage: check_deps.py [-h] [--path=] [-v]")
+            print("check_deps.py: error: " + src_path + " does not exist. Please include the entire path (pwd) or check if path exists in current directory.")
             return 1
          else:
             provided_path = True
             break
    if provided_path:
       if verbose:
-         print("NOTE: src path is set to " + src_path)
+         print("check_deps.py: comment: src path is set to " + src_path)
       return src_path #if valid
    else:
-      print("ERROR: No src path provided. Please include command line argument --path=<insert src path>")
+      print("usage: check_deps.py [-h] [--path=] [-v]")
+      print("check_deps.py: error: No src path provided. Please include command line argument --path=<insert src path>")
       return 1
 
 def main():
+   if "-h" in sys.argv:
+      print("usage: check_deps.py [-h] [--path=] [-v]\n")
+      print("Patches package.xml files in the src path with necessary qnx dependency vendors.\n")
+      print("required arguments:")
+      print("  --path=<insert src path>  the path to source folder\n")
+      print("optional arguments:")
+      print("  -h                        show this message and exit")
+      print("  -v                        increase verbosity")
+      return 0
+
    if "-v" in sys.argv:
       verbose=True #debug mode
    else:

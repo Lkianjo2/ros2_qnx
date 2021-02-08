@@ -31,11 +31,21 @@ set(CMAKE_SYSTEM_PROCESSOR "${CPUVAR}")
 
 set(CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES} ${QNX_TARGET}/usr/include)
 
-set(EXTRA_CMAKE_C_FLAGS "${EXTRA_CMAKE_C_FLAGS} -Wl,-rpath-link,${QNX_TARGET}/${CPUVARDIR}/usr/lib:${CMAKE_INSTALL_PREFIX}/lib -DOPENCV_NOSTL_TRANSITIONAL -D_QNX_SOURCE ")
+
+# Note: The use of offsetof in 
+# rosidl_typesupport_introspection_cpp/resource/idl__type_support.cpp.em 
+# is technically undefined until C++17 because State is not a standard 
+# layout type. However, all compilers currently provide well-defined 
+# behavior as an extension (which is demonstrated since constexpr 
+# evaluation must diagnose all undefined behavior). However, GCC and 
+# Clang also warn about this use of offsetof, which must be suppressed.
+
+set(EXTRA_CMAKE_C_FLAGS "${EXTRA_CMAKE_C_FLAGS} -Wl,-rpath-link,${QNX_TARGET}/${CPUVARDIR}/usr/lib:${CMAKE_INSTALL_PREFIX}/lib -DOPENCV_NOSTL_TRANSITIONAL -D_QNX_SOURCE -Wno-invalid-offsetof")
 set(EXTRA_CMAKE_CXX_FLAGS "${EXTRA_CMAKE_C_FLAGS} ${EXTRA_CMAKE_CXX_FLAGS} ")
 
 if("$ENV{STDLIB}" STREQUAL "libc++")
     message(STATUS "using -stdlib=libc++")
+    set(EXTRA_CMAKE_CXX_FLAGS "${EXTRA_CMAKE_CXX_FLAGS} -stdlib=libc++ ")
     set(EXTRA_CMAKE_LINKER_FLAGS "-lang-c++ ")
 elseif("$ENV{STDLIB}" STREQUAL "libstdc++")
     message(STATUS "using -stdlib=libstdc++")
@@ -47,7 +57,7 @@ endif()
 
 # needs a cpu + variant
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Vgcc_nto${CMAKE_SYSTEM_PROCESSOR} ${EXTRA_CMAKE_C_FLAGS}" CACHE STRING "c_flags")
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Vgcc_nto${CMAKE_SYSTEM_PROCESSOR} ${EXTRA_CMAKE_CXX_FLAGS}" CACHE STRING "cxx_flags")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Vgcc_nto${CMAKE_SYSTEM_PROCESSOR} -std=c++14 ${EXTRA_CMAKE_CXX_FLAGS}" CACHE STRING "cxx_flags")
 
 # needs only cpu, ARCH=(CPU only)
 set(CMAKE_AR "${QNX_HOST}/usr/bin/nto${ARCH}-ar${HOST_EXECUTABLE_SUFFIX}" CACHE PATH "archiver")

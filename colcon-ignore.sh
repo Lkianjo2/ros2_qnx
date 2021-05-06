@@ -10,9 +10,6 @@ touch src/ros/ros_tutorials/turtlesim/COLCON_IGNORE
 echo 'Ignoring uncrustify'
 touch src/ament/uncrustify_vendor/COLCON_IGNORE
 
-echo 'Ignoring CycloneDDS'
-touch src/eclipse-cyclonedds/COLCON_IGNORE
-
 echo 'Ignoring mimick'
 touch src/ros2/mimick_vendor/COLCON_IGNORE
 

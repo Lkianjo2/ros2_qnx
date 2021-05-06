@@ -25,35 +25,14 @@ set(QNX TRUE)
 set(CMAKE_SYSTEM_NAME QNX)
 
 set(CMAKE_C_COMPILER ${QNX_HOST}/usr/bin/qcc)
-set(CMAKE_CXX_COMPILER ${QNX_HOST}/usr/bin/qcc)
+set(CMAKE_CXX_COMPILER ${QNX_HOST}/usr/bin/q++)
 
 set(CMAKE_SYSTEM_PROCESSOR "${CPUVAR}")
 
 set(CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES} ${QNX_TARGET}/usr/include)
 
-
-# Note: The use of offsetof in 
-# rosidl_typesupport_introspection_cpp/resource/idl__type_support.cpp.em 
-# is technically undefined until C++17 because State is not a standard 
-# layout type. However, all compilers currently provide well-defined 
-# behavior as an extension (which is demonstrated since constexpr 
-# evaluation must diagnose all undefined behavior). However, GCC and 
-# Clang also warn about this use of offsetof, which must be suppressed.
-
 set(EXTRA_CMAKE_C_FLAGS "${EXTRA_CMAKE_C_FLAGS} -Wl,-rpath-link,${QNX_TARGET}/${CPUVARDIR}/usr/lib:${CMAKE_INSTALL_PREFIX}/lib -DOPENCV_NOSTL_TRANSITIONAL -D_QNX_SOURCE")
 set(EXTRA_CMAKE_CXX_FLAGS "${EXTRA_CMAKE_C_FLAGS} ${EXTRA_CMAKE_CXX_FLAGS} -Wno-invalid-offsetof")
-
-if("$ENV{STDLIB}" STREQUAL "libc++")
-    message(STATUS "using -stdlib=libc++")
-    set(EXTRA_CMAKE_CXX_FLAGS "${EXTRA_CMAKE_CXX_FLAGS} -stdlib=libc++ ")
-    set(EXTRA_CMAKE_LINKER_FLAGS "-lang-c++ ")
-elseif("$ENV{STDLIB}" STREQUAL "libstdc++")
-    message(STATUS "using -stdlib=libstdc++")
-    set(EXTRA_CMAKE_CXX_FLAGS "${EXTRA_CMAKE_CXX_FLAGS} -stdlib=libstdc++ ")
-    set(EXTRA_CMAKE_LINKER_FLAGS "-lstdc++ ")
-else()
-    message(FATAL_ERROR "Please Export STDLIB to either libc++ or stdlibc++")
-endif()
 
 # needs a cpu + variant
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Vgcc_nto${CMAKE_SYSTEM_PROCESSOR} ${EXTRA_CMAKE_C_FLAGS}" CACHE STRING "c_flags")

@@ -9,11 +9,6 @@ build(){
     if [ "${CPU}" == "aarch64" ]; then
         CPUVARDIR=aarch64le
         CPUVAR=aarch64le
-    elif [ "${CPU}" == "armv7" ]; then
-        CPUVARDIR=armle-v7
-        CPUVAR=armv7le
-		# TODO: Investigate incompatibility issue when building extensions using host 64-bit Python for a 32-bit processor.
-		touch src/ros2/pybind11_vendor/COLCON_IGNORE
     elif [ "${CPU}" == "x86_64" ]; then
         CPUVARDIR=x86_64
         CPUVAR=x86_64
@@ -37,8 +32,6 @@ build(){
 	    -DTHIRDPARTY=ON
 }
 
-export STDLIB=libc++
-
 # Set this variable according to the path of package on target
 ROS2_PACKAGE_TARGET_INSTALL_PATH=/opt/ros/${ROS2DIST}
 
@@ -47,13 +40,12 @@ if [ ! -d "${QNX_TARGET}" ]; then
     exit 1
 fi
 
-#CPUS=("aarch64" "x86_64" "armv7")
 CPUS=("aarch64" "x86_64")
 if [ -z "$CPU" ]; then
     for CPU in ${CPUS[@]}; do
         build
     done
-elif [ $CPU == "x86_64" ] || [ $CPU == "armv7" ] || [ $CPU == "aarch64" ] ; then
+elif [ $CPU == "x86_64" ] || [ $CPU == "aarch64" ] ; then
     build
 else
     echo "invalid $CPU please set arch to one of the following x86_64, armv7, or aarch64 or unset arch to build all platforms"

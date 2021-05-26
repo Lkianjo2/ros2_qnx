@@ -64,7 +64,7 @@ stages:
       ./aws/install;
   script:
     - echo "Download QNX SDP7.1"
-    - aws s3 cp aws s3 cp s3://qnx/qnx-sdp.tar.gz ~/
+    - aws s3 cp s3://qnx/qnx-sdp.tar.gz ~/
     - tar -xzf qnx-sdp.tar.gz
     - source ~/qnx710/qnxsdp-env.sh
     - mkdir -p ~/ros2_rolling/src

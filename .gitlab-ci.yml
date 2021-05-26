@@ -79,6 +79,7 @@ stages:
     - vcs import src/qnx_deps < qnx_deps.repos
     - ./patch-pkgxml.py --path=src
     - ./colcon-ignore.sh
+    - ./build-ros2.sh
 
 Build x86_64 QNX 7.1:
   image: ubuntu:focal

@@ -29,6 +29,7 @@ stages:
         python3-setuptools \
         python3-vcstool \
         wget \
+        curl \
         bc \
         subversion \
         autoconf \
@@ -72,10 +73,15 @@ stages:
       ./aws/install;
       
   script:
-    - echo "Download QNX SDP7.1"
-    - aws s3 cp s3://qnx/qnx-sdp.tar.gz ~/
-    - tar -xzf ~/qnx-sdp.tar.gz -C ~/
-    - source ~/qnx710/qnxsdp-env.sh
+    - echo "Downloading QNX Software Center & QNX SDP7.1 ..."
+    - mkdir ~/.qnx
+    - curl -v --cookie-jar ~/.qnx/myqnxcookies.auth --form "userlogin=$MYQNX_USER" --form "password=$MYQNX_PASSWORD" -X POST https://www.qnx.com/account/login.html > login_response.html
+    - curl -v -L --cookie ~/.qnx/myqnxcookies.auth https://www.qnx.com/download/download/58067/qnx-setup-1.7-202103252036-linux.run > qnx-setup-lin.run
+    - chmod a+x ./qnx-setup-lin.run
+    - ~/qnx-setup-lin.run force-override disable-auto-start agree-to-license-terms ~/qnxinstall
+    - ~/qnxinstall/qnxsoftwarecenter_clt -syncLicenseKeys -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD" -addLicenseKey $LICENSE_KEY -listLicenseKeys
+    - ~/qnxinstall/qnxsoftwarecenter_clt -cleanInstall -destination ~/qnx710 -installBaseline com.qnx.qnx710 -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"
+    - . ~/qnx710/qnxsdp-env.sh
     - mkdir -p ~/ros2_rolling/src
     - cd ~/ros2_rolling
     - wget https://raw.githubusercontent.com/ros2/ros2/master/ros2.repos

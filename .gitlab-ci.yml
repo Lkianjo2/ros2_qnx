@@ -29,7 +29,6 @@ stages:
         python3-setuptools \
         python3-vcstool \
         wget \
-        curl \
         bc \
         subversion \
         autoconf \
@@ -63,38 +62,50 @@ stages:
       mkdir build;
       cd build;
       cmake ..;
-      make;
+      cmake --build . --target ddsconf idlc;
       export DDSCONF_EXE=$(find ~/cyclonedds -type f -name ddsconf);
       export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc);
-    - |
-      apt-get update -y && apt-get install -y curl unzip groff jq;
-      curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip";
-      unzip awscliv2.zip;
-      ./aws/install;
       
   script:
-    - echo "Downloading QNX Software Center & QNX SDP7.1 ..."
-    - mkdir ~/.qnx
-    - curl -v --cookie-jar ~/.qnx/myqnxcookies.auth --form "userlogin=$MYQNX_USER" --form "password=$MYQNX_PASSWORD" -X POST https://www.qnx.com/account/login.html > login_response.html
-    - curl -v -L --cookie ~/.qnx/myqnxcookies.auth https://www.qnx.com/download/download/58067/qnx-setup-1.7-202103252036-linux.run > qnx-setup-lin.run
-    - chmod a+x ./qnx-setup-lin.run
-    - ~/qnx-setup-lin.run force-override disable-auto-start agree-to-license-terms ~/qnxinstall
-    - ~/qnxinstall/qnxsoftwarecenter_clt -syncLicenseKeys -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD" -addLicenseKey $LICENSE_KEY -listLicenseKeys
-    - ~/qnxinstall/qnxsoftwarecenter_clt -cleanInstall -destination ~/qnx710 -installBaseline com.qnx.qnx710 -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"
-    - . ~/qnx710/qnxsdp-env.sh
-    - mkdir -p ~/ros2_rolling/src
-    - cd ~/ros2_rolling
-    - wget https://raw.githubusercontent.com/ros2/ros2/master/ros2.repos
-    - vcs import src < ros2.repos
-    - cd ~/ros2_rolling
-    - git clone -b master https://gitlab.com/qnx/ros2/ros2_qnx.git /tmp/ros2
-    - rsync -haz /tmp/ros2/* .
-    - rm -rf /tmp/ros2
-    - mkdir -p src/qnx_deps
-    - vcs import src/qnx_deps < qnx_deps.repos
-    - ./patch-pkgxml.py --path=src
-    - ./colcon-ignore.sh
-    - ./build-ros2.sh
+    - |
+      echo "Downloading QNX Software Center ..."
+      cd ~/
+      mkdir ~/.qnx
+      curl -v --cookie-jar ~/.qnx/myqnxcookies.auth --form "userlogin=$MYQNX_USER" --form "password=$MYQNX_PASSWORD" -X POST https://www.qnx.com/account/login.html > login_response.html
+      curl -v -L --cookie ~/.qnx/myqnxcookies.auth https://www.qnx.com/download/download/53630/qnx-setup-1.6-202009011705-linux.run > qnx-setup-lin.run
+      chmod a+x qnx-setup-lin.run
+      ./qnx-setup-lin.run force-override disable-auto-start agree-to-license-terms ~/qnxinstall
+    - |
+      echo "Installing License ..." 
+      cd ~/qnxinstall/qnxsoftwarecenter 
+      ./qnxsoftwarecenter_clt -syncLicenseKeys \
+      -myqnx.user="$MYQNX_USER" \ 
+      -myqnx.password="$MYQNX_PASSWORD" \
+      -addLicenseKey $LICENSE_KEY -listLicenseKeys
+    - |
+      echo "Downloading QNX SDP ..."
+      cd ~/qnxinstall/qnxsoftwarecenter  
+      ./qnxsoftwarecenter_clt -mirror -cleanInstall \
+      -destination ~/qnx710 \
+      -installBaseline com.qnx.qnx710 \
+      -myqnx.user="$MYQNX_USER" \
+      -myqnx.password="$MYQNX_PASSWORD"
+    - |
+      echo "Downloading & Building ROS2 Source ..."  
+      . ~/qnx710/qnxsdp-env.sh
+      mkdir -p ~/ros2_rolling/src
+      cd ~/ros2_rolling
+      wget https://raw.githubusercontent.com/ros2/ros2/master/ros2.repos
+      vcs import src < ros2.repos
+      cd ~/ros2_rolling
+      git clone -b master https://gitlab.com/qnx/ros2/ros2_qnx.git /tmp/ros2
+      rsync -haz /tmp/ros2/* .
+      rm -rf /tmp/ros2
+      mkdir -p src/qnx_deps
+      vcs import src/qnx_deps < qnx_deps.repos
+      ./patch-pkgxml.py --path=src
+      ./colcon-ignore.sh
+      ./build-ros2.sh
 
 Build x86_64 QNX 7.1:
   image: ubuntu:focal

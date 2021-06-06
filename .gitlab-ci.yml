@@ -78,18 +78,11 @@ stages:
     - |
       echo "Installing License ..." 
       cd ~/qnxinstall/qnxsoftwarecenter 
-      ./qnxsoftwarecenter_clt -syncLicenseKeys \
-      -myqnx.user="$MYQNX_USER" \ 
-      -myqnx.password="$MYQNX_PASSWORD" \
-      -addLicenseKey $LICENSE_KEY -listLicenseKeys
+      ./qnxsoftwarecenter_clt -syncLicenseKeys -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD" -addLicenseKey $LICENSE_KEY -listLicenseKeys
     - |
       echo "Downloading QNX SDP ..."
       cd ~/qnxinstall/qnxsoftwarecenter  
-      ./qnxsoftwarecenter_clt -mirror -cleanInstall \
-      -destination ~/qnx710 \
-      -installBaseline com.qnx.qnx710 \
-      -myqnx.user="$MYQNX_USER" \
-      -myqnx.password="$MYQNX_PASSWORD"
+      ./qnxsoftwarecenter_clt -mirror -cleanInstall -destination ~/qnx710 -installBaseline com.qnx.qnx710 -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"
     - |
       echo "Downloading & Building ROS2 Source ..."  
       . ~/qnx710/qnxsdp-env.sh

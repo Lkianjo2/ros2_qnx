@@ -37,6 +37,9 @@ def scan_file(path):
             # special case
             elif package == "eigen3" and package[:-1] in line and not((line[:-len("</build_depend>)")]).endswith("_vendor")) and not(package in needs_vendor):
                needs_vendor.append(package)
+            # special case   
+            elif package == "bullet3" and package[:-1] in line and not((line[:-len("</build_depend>)")]).endswith("_vendor")) and not(package in needs_vendor):
+               needs_vendor.append(package)
             # special case
             elif package == "libpng16" and package[:-2] in line and not((line[:-len("</build_depend>)")]).endswith("_vendor")) and not(package in needs_vendor):
                needs_vendor.append(package)

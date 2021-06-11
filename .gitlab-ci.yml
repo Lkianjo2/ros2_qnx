@@ -59,7 +59,6 @@ stages:
       cd /opt && wget https://cmake.org/files/v3.18/cmake-3.18.0-Linux-x86_64.sh
       mkdir /opt/cmake-3.18.0-Linux-x86_64
       yes | sh cmake-3.18.0-Linux-x86_64.sh --prefix=/opt/cmake-3.18.0-Linux-x86_64 --skip-license
-      ln -sf /opt/cmake-3.18.0-Linux-x86_64/bin/cmake /usr/bin/cmake
     - |
       apt install -y bison;
       cd ~/

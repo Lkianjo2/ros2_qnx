@@ -12,6 +12,7 @@ stages:
       apt update && apt install -y wget
       wget https://cmake.org/files/v3.18/cmake-3.18.0-Linux-x86_64.sh
       sh cmake-3.18.0-Linux-x86_64.sh --prefix=/usr/local --skip-license
+      cmake --version
     - |
       echo 'Etc/UTC' > /etc/timezone
       ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime

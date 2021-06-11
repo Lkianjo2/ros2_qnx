@@ -9,6 +9,10 @@ stages:
     LC_ALL: "en_US.UTF-8"
   before_script:
     - |
+      apt install -y wget
+      wget https://cmake.org/files/v3.18/cmake-3.18.0-Linux-x86_64.sh
+      sh cmake-3.18.0-Linux-x86_64.sh --prefix=/usr/local --skip-license
+    - |
       echo 'Etc/UTC' > /etc/timezone
       ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime
       apt-get update
@@ -17,13 +21,6 @@ stages:
       locale-gen ${LANG}; dpkg-reconfigure -f noninteractive locales
       apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
       echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu focal main" > /etc/apt/sources.list.d/ros2-latest.list
-    - |
-      apt purge -y cmake
-      apt install -y wget
-      cd /opt && wget https://cmake.org/files/v3.18/cmake-3.18.0-Linux-x86_64.sh
-      mkdir /opt/cmake-3.18.0-Linux-x86_64
-      yes | sh cmake-3.18.0-Linux-x86_64.sh --prefix=/opt/cmake-3.18.0-Linux-x86_64 --skip-license
-      ln -sf /opt/cmake-3.18.0-Linux-x86_64/bin/cmake /usr/bin/cmake
     - |
       apt update && apt install -y \
         build-essential \

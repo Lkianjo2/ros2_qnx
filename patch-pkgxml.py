@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 import os
 import sys
+import string
 from pathlib import Path
 import argparse
 
@@ -24,44 +25,24 @@ def scan_file(path):
    needs_vendor = []
    has_vendor = []
    prev = pos = 0
-
+   
    content = fp.readlines()
 
    for line in content:
       prev = pos
       pos = pos + 1 #tell() doesn't work
-      if '<build_depend>' in line:
+      
+      if 'depend' in line:
          for package in qnx_deps_list:
-            if package in line and not((line[:-len("</build_depend>)")]).endswith("_vendor")) and not(package in needs_vendor):
-               needs_vendor.append(package)
-            # special case
-            elif package == "eigen3" and package[:-1] in line and not((line[:-len("</build_depend>)")]).endswith("_vendor")) and not(package in needs_vendor):
-               needs_vendor.append(package)
-            # special case   
-            elif package == "bullet3" and package[:-1] in line and not((line[:-len("</build_depend>)")]).endswith("_vendor")) and not(package in needs_vendor):
-               needs_vendor.append(package)
-            # special case
-            elif package == "libpng16" and package[:-2] in line and not((line[:-len("</build_depend>)")]).endswith("_vendor")) and not(package in needs_vendor):
-               needs_vendor.append(package)
-            # special case
-            elif package == "numpy" and "numpy_vendor" not in line and not(package in needs_vendor) and 'ament_cmake' not in path.parts:
-               needs_vendor.append(package)
-            elif package in line and ((line[:-len("</build_depend>)")]).endswith("_vendor")) and not(package in has_vendor):
-               # vendor for qnx dependency exists
+            package_no_numbers = package.rstrip(string.digits)
+            if package_no_numbers in line and (package + "_vendor") not in line and not (package in needs_vendor):
+               needs_vendor.append(package) 
+            elif (package + "_vendor") in line and not(package in has_vendor):
+               # vendor package already exists
                has_vendor.append(package)
-      elif '<depend>' in line:
-         #some qnx dependencies presented like this
-         for package in qnx_deps_list:
-            if package in line and not((line[:-len("</depend>)")]).endswith("_vendor")) and not(package in needs_vendor):
-               #not a qnx dependency vendor
-               needs_vendor.append(package)
-            elif package in line and ((line[:-len("</depend>)")]).endswith("_vendor")) and not(package in has_vendor):
-               #vendor for qnx dependency exists
-               has_vendor.append(package)
-      if "</package>" in line:
-         # insert build dependencies before the end of package.xml file
-         needs_vendor=list(set(needs_vendor).difference(set(has_vendor)))
 
+      if "</package>" in line:
+         
          for dep in needs_vendor:
             content.insert(prev, "  <build_depend>" + dep + "_vendor" + "</build_depend>\n")
 
@@ -75,6 +56,7 @@ def scan_file(path):
          break
 
    fp.close()
+
 
 def main():   
    parser = argparse.ArgumentParser(description='Patches package.xml files to integrate qnx_deps into ros2 src directory')

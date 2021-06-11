@@ -9,14 +9,14 @@ stages:
     LC_ALL: "en_US.UTF-8"
   before_script:
     - |
-      echo 'Etc/UTC' > /etc/timezone;
-      ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime;
-      apt-get update;
-      apt-get install -q -y --no-install-recommends tzdata locales curl gnupg2;
+      echo 'Etc/UTC' > /etc/timezone
+      ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime
+      apt-get update
+      apt-get install -q -y --no-install-recommends tzdata locales curl gnupg2
     - |
-      locale-gen ${LANG}; dpkg-reconfigure -f noninteractive locales;
-      apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654;
-      echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu focal main" > /etc/apt/sources.list.d/ros2-latest.list;
+      locale-gen ${LANG}; dpkg-reconfigure -f noninteractive locales
+      apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+      echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu focal main" > /etc/apt/sources.list.d/ros2-latest.list
     - |
       apt update && apt install -y \
         build-essential \
@@ -36,7 +36,7 @@ stages:
         libssl-dev \
         zlib1g-dev \
         rsync \
-        rename;
+        rename
     - |
       python3 -m pip install -U \
         argcomplete \
@@ -53,18 +53,23 @@ stages:
         pytest \
         Cython \
         numpy \
-        lark-parser;
+        lark-parser
     - |
+      cd /opt && wget https://cmake.org/files/v3.18/cmake-3.18.0-Linux-x86_64.sh
+      mkdir /opt/cmake-3.18.0-Linux-x86_64
+      yes | sh cmake-3.18.0-Linux-x86_64.sh --prefix=/opt/cmake-3.18.0-Linux-x86_64 --skip-license
+      ln -s /opt/cmake-3.18.0-Linux-x86_64/bin/cmake /usr/local/bin/cmake
       apt install -y bison;
-      cd ~/;
-      git clone https://github.com/eclipse-cyclonedds/cyclonedds.git;
-      cd cyclonedds;
-      mkdir build;
-      cd build;
-      cmake ..;
-      cmake --build . --target ddsconf idlc;
-      export DDSCONF_EXE=$(find ~/cyclonedds -type f -name ddsconf);
-      export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc);
+    - |
+      cd ~/
+      git clone https://github.com/eclipse-cyclonedds/cyclonedds.git
+      cd cyclonedds
+      mkdir build
+      cd build
+      cmake ..
+      cmake --build . --target ddsconf idlc
+      export DDSCONF_EXE=$(find ~/cyclonedds -type f -name ddsconf)
+      export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc)
       
   script:
     - |

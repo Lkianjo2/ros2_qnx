@@ -16,6 +16,21 @@ stages:
       sh cmake-3.18.0-Linux-x86_64.sh --prefix=/usr/local --skip-license
       cmake --version
     - |
+      echo "MYQNX_USER"
+      echo $MYQNX_USER
+      echo "Downloading QNX Software Center ..."
+      cd ~/
+      mkdir ~/.qnx
+      curl -v --cookie-jar ~/.qnx/myqnxcookies.auth --form "userlogin=$MYQNX_USER" --form "password=$MYQNX_PASSWORD" -X POST https://www.qnx.com/account/login.html > login_response.html
+      curl -v -L --cookie ~/.qnx/myqnxcookies.auth https://www.qnx.com/download/download/53630/qnx-setup-1.6-202009011705-linux.run > qnx-setup-lin.run
+      chmod a+x qnx-setup-lin.run
+      ./qnx-setup-lin.run force-override disable-auto-start agree-to-license-terms ~/qnxinstall
+    - |
+      echo "Installing License ..." 
+      ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -syncLicenseKeys -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD" -addLicenseKey $LICENSE_KEY
+      echo "Downloading QNX SDP ..."  
+      ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -mirror -cleanInstall -destination ~/qnx710 -installBaseline com.qnx.qnx710 -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"
+    - |
       echo 'Etc/UTC' > /etc/timezone
       ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime
       apt-get update
@@ -72,20 +87,7 @@ stages:
       cmake ..
       cmake --build . --target ddsconf idlc
       export DDSCONF_EXE=$(find ~/cyclonedds -type f -name ddsconf)
-      export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc)
-    - |
-      echo "Downloading QNX Software Center ..."
-      cd ~/
-      mkdir ~/.qnx
-      curl -v --cookie-jar ~/.qnx/myqnxcookies.auth --form "userlogin=$MYQNX_USER" --form "password=$MYQNX_PASSWORD" -X POST https://www.qnx.com/account/login.html > login_response.html
-      curl -v -L --cookie ~/.qnx/myqnxcookies.auth https://www.qnx.com/download/download/53630/qnx-setup-1.6-202009011705-linux.run > qnx-setup-lin.run
-      chmod a+x qnx-setup-lin.run
-      ./qnx-setup-lin.run force-override disable-auto-start agree-to-license-terms ~/qnxinstall
-    - |
-      echo "Installing License ..." 
-      ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -syncLicenseKeys -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD" -addLicenseKey $LICENSE_KEY
-      echo "Downloading QNX SDP ..."  
-      ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -mirror -cleanInstall -destination ~/qnx710 -installBaseline com.qnx.qnx710 -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"      
+      export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc)      
     - |
       echo "Downloading ROS2 Source ..."  
       mkdir -p ~/ros2_${DISTRO}/src

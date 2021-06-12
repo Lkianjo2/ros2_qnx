@@ -7,7 +7,7 @@ stages:
     LANG: "en_US.UTF-8"
     LANGUAGE: "en_US.UTF-8"
     LC_ALL: "en_US.UTF-8"
-    DISTRO: "foxy"
+    DISTRO: "galactic"
   before_script:
     - |
       echo "Installing cmake3.18"

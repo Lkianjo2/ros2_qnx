@@ -7,17 +7,10 @@ stages:
     LANG: "en_US.UTF-8"
     LANGUAGE: "en_US.UTF-8"
     LC_ALL: "en_US.UTF-8"
-    DISTRO: "foxy"
+    ROS_DISTRO: "foxy"
   before_script:
     - |
-      echo "Installing cmake3.18"
-      apt update && apt install -y wget
-      wget https://cmake.org/files/v3.18/cmake-3.18.0-Linux-x86_64.sh
-      sh cmake-3.18.0-Linux-x86_64.sh --prefix=/usr/local --skip-license
-      cmake --version
-    - |
-      echo "MYQNX_USER"
-      echo $MYQNX_USER
+      apt update && apt install -y wget curl
       echo "Downloading QNX Software Center ..."
       cd ~/
       mkdir ~/.qnx
@@ -31,10 +24,15 @@ stages:
       echo "Downloading QNX SDP ..."  
       ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -mirror -cleanInstall -destination ~/qnx710 -installBaseline com.qnx.qnx710 -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"
     - |
+      echo "Installing cmake3.18"
+      wget https://cmake.org/files/v3.18/cmake-3.18.0-Linux-x86_64.sh
+      sh cmake-3.18.0-Linux-x86_64.sh --prefix=/usr/local --skip-license
+      cmake --version
+    - |
       echo 'Etc/UTC' > /etc/timezone
       ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime
       apt-get update
-      apt-get install -q -y --no-install-recommends tzdata locales curl gnupg2
+      apt-get install -q -y --no-install-recommends tzdata locales gnupg2
     - |
       locale-gen ${LANG}; dpkg-reconfigure -f noninteractive locales
       apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
@@ -90,12 +88,12 @@ stages:
       export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc)      
     - |
       echo "Downloading ROS2 Source ..."  
-      mkdir -p ~/ros2_${DISTRO}/src
-      cd ~/ros2_${DISTRO}
-      wget https://raw.githubusercontent.com/ros2/ros2/${DISTRO}/ros2.repos
+      mkdir -p ~/ros2_${ROS_DISTRO}/src
+      cd ~/ros2_${ROS_DISTRO}
+      wget https://raw.githubusercontent.com/ros2/ros2/${ROS_DISTRO}/ros2.repos
       vcs import src < ros2.repos
-      cd ~/ros2_${DISTRO}
-      git clone -b ${DISTRO} https://gitlab.com/qnx/ros2/ros2_qnx.git /tmp/ros2
+      cd ~/ros2_${ROS_DISTRO}
+      git clone -b ${ROS_DISTRO} https://gitlab.com/qnx/ros2/ros2_qnx.git /tmp/ros2
       rsync -haz /tmp/ros2/* .
       rm -rf /tmp/ros2
       mkdir -p src/qnx_deps

@@ -21,17 +21,6 @@ stages:
       apt-get update
       apt-get install -q -y --no-install-recommends tzdata locales curl gnupg2
     - |
-      echo "Downloading QNX Software Center ..."
-      cd ~/
-      mkdir ~/.qnx
-      curl -v --cookie-jar ~/.qnx/myqnxcookies.auth --form "userlogin=$MYQNX_USER" --form "password=$MYQNX_PASSWORD" -X POST https://www.qnx.com/account/login.html > login_response.html
-      curl -v -L --cookie ~/.qnx/myqnxcookies.auth https://www.qnx.com/download/download/53630/qnx-setup-1.6-202009011705-linux.run > qnx-setup-lin.run
-      chmod a+x qnx-setup-lin.run
-      ./qnx-setup-lin.run force-override disable-auto-start agree-to-license-terms ~/qnxinstall
-    - |
-      echo "Installing License and SDP..." 
-      ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -destination ~/qnx710 -installBaseline com.qnx.qnx710 -useInstallationVariant lic.buildserver=true -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"
-    - |
       locale-gen ${LANG}; dpkg-reconfigure -f noninteractive locales
       apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
       echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu focal main" > /etc/apt/sources.list.d/ros2-latest.list
@@ -84,6 +73,19 @@ stages:
       cmake --build . --target ddsconf idlc
       export DDSCONF_EXE=$(find ~/cyclonedds -type f -name ddsconf)
       export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc)
+    - |
+      echo "Downloading QNX Software Center ..."
+      cd ~/
+      mkdir ~/.qnx
+      curl -v --cookie-jar ~/.qnx/myqnxcookies.auth --form "userlogin=$MYQNX_USER" --form "password=$MYQNX_PASSWORD" -X POST https://www.qnx.com/account/login.html > login_response.html
+      curl -v -L --cookie ~/.qnx/myqnxcookies.auth https://www.qnx.com/download/download/53630/qnx-setup-1.6-202009011705-linux.run > qnx-setup-lin.run
+      chmod a+x qnx-setup-lin.run
+      ./qnx-setup-lin.run force-override disable-auto-start agree-to-license-terms ~/qnxinstall
+    - |
+      echo "Installing License ..." 
+      ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -syncLicenseKeys -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD" -addLicenseKey $LICENSE_KEY
+      echo "Downloading QNX SDP ..."  
+      ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -mirror -cleanInstall -destination ~/qnx710 -installBaseline com.qnx.qnx710 -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"      
     - |
       echo "Downloading ROS2 Source ..."  
       mkdir -p ~/ros2_${DISTRO}/src

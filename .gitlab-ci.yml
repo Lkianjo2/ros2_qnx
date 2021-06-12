@@ -7,11 +7,24 @@ stages:
     LANG: "en_US.UTF-8"
     LANGUAGE: "en_US.UTF-8"
     LC_ALL: "en_US.UTF-8"
-    DISTRO: "galactic"
+    ROS_DISTRO: "galactic"
   before_script:
     - |
+      apt update && apt install -y wget curl
+      echo "Downloading QNX Software Center ..."
+      cd ~/
+      mkdir ~/.qnx
+      curl -v --cookie-jar ~/.qnx/myqnxcookies.auth --form "userlogin=$MYQNX_USER" --form "password=$MYQNX_PASSWORD" -X POST https://www.qnx.com/account/login.html > login_response.html
+      curl -v -L --cookie ~/.qnx/myqnxcookies.auth https://www.qnx.com/download/download/53630/qnx-setup-1.6-202009011705-linux.run > qnx-setup-lin.run
+      chmod a+x qnx-setup-lin.run
+      ./qnx-setup-lin.run force-override disable-auto-start agree-to-license-terms ~/qnxinstall
+    - |
+      echo "Installing License ..." 
+      ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -syncLicenseKeys -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD" -addLicenseKey $LICENSE_KEY
+      echo "Downloading QNX SDP ..."  
+      ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -mirror -cleanInstall -destination ~/qnx710 -installBaseline com.qnx.qnx710 -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"
+    - |
       echo "Installing cmake3.18"
-      apt update && apt install -y wget
       wget https://cmake.org/files/v3.18/cmake-3.18.0-Linux-x86_64.sh
       sh cmake-3.18.0-Linux-x86_64.sh --prefix=/usr/local --skip-license
       cmake --version
@@ -19,7 +32,7 @@ stages:
       echo 'Etc/UTC' > /etc/timezone
       ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime
       apt-get update
-      apt-get install -q -y --no-install-recommends tzdata locales curl gnupg2
+      apt-get install -q -y --no-install-recommends tzdata locales gnupg2
     - |
       locale-gen ${LANG}; dpkg-reconfigure -f noninteractive locales
       apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
@@ -72,28 +85,15 @@ stages:
       cmake ..
       cmake --build . --target ddsconf idlc
       export DDSCONF_EXE=$(find ~/cyclonedds -type f -name ddsconf)
-      export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc)
-    - |
-      echo "Downloading QNX Software Center ..."
-      cd ~/
-      mkdir ~/.qnx
-      curl -v --cookie-jar ~/.qnx/myqnxcookies.auth --form "userlogin=$MYQNX_USER" --form "password=$MYQNX_PASSWORD" -X POST https://www.qnx.com/account/login.html > login_response.html
-      curl -v -L --cookie ~/.qnx/myqnxcookies.auth https://www.qnx.com/download/download/53630/qnx-setup-1.6-202009011705-linux.run > qnx-setup-lin.run
-      chmod a+x qnx-setup-lin.run
-      ./qnx-setup-lin.run force-override disable-auto-start agree-to-license-terms ~/qnxinstall
-    - |
-      echo "Installing License ..." 
-      ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -syncLicenseKeys -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD" -addLicenseKey $LICENSE_KEY
-      echo "Downloading QNX SDP ..."  
-      ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -mirror -cleanInstall -destination ~/qnx710 -installBaseline com.qnx.qnx710 -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"      
+      export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc)      
     - |
       echo "Downloading ROS2 Source ..."  
-      mkdir -p ~/ros2_${DISTRO}/src
-      cd ~/ros2_${DISTRO}
-      wget https://raw.githubusercontent.com/ros2/ros2/${DISTRO}/ros2.repos
+      mkdir -p ~/ros2_${ROS_DISTRO}/src
+      cd ~/ros2_${ROS_DISTRO}
+      wget https://raw.githubusercontent.com/ros2/ros2/${ROS_DISTRO}/ros2.repos
       vcs import src < ros2.repos
-      cd ~/ros2_${DISTRO}
-      git clone -b ${DISTRO} https://gitlab.com/qnx/ros2/ros2_qnx.git /tmp/ros2
+      cd ~/ros2_${ROS_DISTRO}
+      git clone -b ${ROS_DISTRO} https://gitlab.com/qnx/ros2/ros2_qnx.git /tmp/ros2
       rsync -haz /tmp/ros2/* .
       rm -rf /tmp/ros2
       mkdir -p src/qnx_deps

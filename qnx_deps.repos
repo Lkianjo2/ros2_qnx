@@ -62,4 +62,4 @@ repositories:
   cyclonedds_vendor:
     type: git
     url: https://gitlab.com/qnx/ros2/cyclonedds_vendor.git
-    version: foxy 
+    version: master 

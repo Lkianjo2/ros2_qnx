@@ -73,19 +73,7 @@ stages:
         pytest \
         Cython \
         numpy \
-        lark-parser
-    - |
-      echo "Installing CycloneDDS tools"
-      apt install -y bison;
-      cd ~/
-      git clone https://github.com/eclipse-cyclonedds/cyclonedds.git
-      cd cyclonedds
-      mkdir build
-      cd build
-      cmake ..
-      cmake --build . --target ddsconf idlc
-      export DDSCONF_EXE=$(find ~/cyclonedds -type f -name ddsconf)
-      export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc)      
+        lark-parser    
     - |
       echo "Downloading ROS2 Source ..."  
       mkdir -p ~/ros2_${ROS_DISTRO}/src

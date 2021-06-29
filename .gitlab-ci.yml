@@ -66,7 +66,7 @@ stages:
       cd ~/
       git clone https://github.com/eclipse-cyclonedds/cyclonedds.git
       cd cyclonedds
-	  git checkout 6e16753f971049061a27fd70c70e2d780ff321ef
+      git checkout 6e16753f971049061a27fd70c70e2d780ff321ef
       mkdir build
       cd build
       cmake ..

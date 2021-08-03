@@ -15,7 +15,7 @@ stages:
       cd ~/
       mkdir ~/.qnx
       curl -v --cookie-jar ~/.qnx/myqnxcookies.auth --form "userlogin=$MYQNX_USER" --form "password=$MYQNX_PASSWORD" -X POST https://www.qnx.com/account/login.html > login_response.html
-      curl -v -L --cookie ~/.qnx/myqnxcookies.auth https://www.qnx.com/download/download/53630/qnx-setup-1.6-202009011705-linux.run > qnx-setup-lin.run
+      curl -v -L --cookie ~/.qnx/myqnxcookies.auth https://www.qnx.com/download/download/58067/qnx-setup-1.7-202103252036-linux.run > qnx-setup-lin.run
       chmod a+x qnx-setup-lin.run
       ./qnx-setup-lin.run force-override disable-auto-start agree-to-license-terms ~/qnxinstall
     - |

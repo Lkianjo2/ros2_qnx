@@ -113,11 +113,11 @@ stages:
         if [ "${CPU}" = "x86_64" ]
         then
           echo "packaging ros2 for x86_64..."
-          tar -czvf ros2-${ROS_DISTRO}-qnx-${VERSION}-${CPU}.tar.gz ~/ros2_foxy/install/x86_64/
+          tar -czvf ros2-${ROS_DISTRO}-qnx-${VERSION}-${CPU}.tar.gz ~/ros2_galactic/install/x86_64/
         elif [ "${CPU}" = "aarch64" ]
         then
           echo "packaging ros2 for aarch64..."
-          tar -czvf ros2-${ROS_DISTRO}-qnx-${VERSION}-${CPU}.tar.gz ~/ros2_foxy/install/aarch64le/
+          tar -czvf ros2-${ROS_DISTRO}-qnx-${VERSION}-${CPU}.tar.gz ~/ros2_galactic/install/aarch64le/
         fi
         echo "uploading package to gitlab registry"
         curl --header "JOB-TOKEN: $CI_JOB_TOKEN" \

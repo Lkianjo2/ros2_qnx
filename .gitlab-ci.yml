@@ -19,9 +19,9 @@ stages:
       chmod a+x qnx-setup-lin.run
       ./qnx-setup-lin.run force-override disable-auto-start agree-to-license-terms ~/qnxinstall
     - |
-      echo "Installing License ..." 
+      echo "Installing License ..."
       ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -syncLicenseKeys -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD" -addLicenseKey $LICENSE_KEY
-      echo "Downloading QNX SDP ..."  
+      echo "Downloading QNX SDP ..."
       ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -mirror -cleanInstall -destination ~/qnx710 -installBaseline com.qnx.qnx710 -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"
     - |
       echo "Installing cmake3.18"
@@ -86,9 +86,9 @@ stages:
       cmake ..
       cmake --build . --target ddsconf idlc
       export DDSCONF_EXE=$(find ~/cyclonedds -type f -name ddsconf)
-      export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc)      
+      export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc)
     - |
-      echo "Downloading ROS2 Source ..."  
+      echo "Downloading ROS2 Source ..."
       mkdir -p ~/ros2_${ROS_DISTRO}/src
       cd ~/ros2_${ROS_DISTRO}
       wget https://raw.githubusercontent.com/ros2/ros2/${ROS_DISTRO}/ros2.repos
@@ -106,6 +106,24 @@ stages:
       ./colcon-ignore.sh
       . ~/qnx710/qnxsdp-env.sh
       ./build-ros2.sh
+      if [ $(date +'%m%d') = 0810 ] || [ $(date +'%m%d') = 0210 ]
+      then
+        echo "creating tar.gz package..."
+        VERSION=$(date +'%Y%m%d')
+        if [ "${CPU}" = "x86_64" ]
+        then
+          echo "packaging ros2 for x86_64..."
+          tar -czvf ros2-${ROS_DISTRO}-qnx-${VERSION}-${CPU}.tar.gz ~/ros2_foxy/install/x86_64/
+        elif [ "${CPU}" = "aarch64" ]
+        then
+          echo "packaging ros2 for aarch64..."
+          tar -czvf ros2-${ROS_DISTRO}-qnx-${VERSION}-${CPU}.tar.gz ~/ros2_foxy/install/aarch64le/
+        fi
+        echo "uploading package to gitlab registry"
+        curl --header "JOB-TOKEN: $CI_JOB_TOKEN" \
+        --upload-file ros2-${ROS_DISTRO}-qnx-${VERSION}-${CPU}.tar.gz \
+        ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/ros2-${ROS_DISTRO}-qnx-${VERSION}/${VERSION}/ros2-${ROS_DISTRO}-qnx-${VERSION}-${CPU}.tar.gz
+      fi
 
 Build x86_64 QNX 7.1:
   image: ubuntu:focal
@@ -113,7 +131,7 @@ Build x86_64 QNX 7.1:
     - .build
   variables:
     CPU: "x86_64"
-    
+
 Build aarch64 QNX 7.1:
   image: ubuntu:focal
   extends:

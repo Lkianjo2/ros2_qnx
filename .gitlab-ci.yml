@@ -93,7 +93,8 @@ stages:
       ./colcon-ignore.sh
       . ~/qnx710/qnxsdp-env.sh
       ./build-ros2.sh
-      if [ $(date +'%m%d') = 0810 ] || [ $(date +'%m%d') = 0210 ]
+      echo "Today's date is $(date +'%Y-%m-%d')"
+      if [ $(date +'%m%d') = 0811 ] || [ $(date +'%m%d') = 0211 ]
       then
         echo "creating tar.gz package..."
         cd ~

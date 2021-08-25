@@ -50,7 +50,7 @@ set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} ${EXTRA_CMAKE_LINKER
 set(THREADS_PTHREAD_ARG "0" CACHE STRING "Result from TRY_RUN" FORCE)
 
 ########################################################################
-# Python setup
+# Python specific overrides for cross-compilation for QNX
 ########################################################################
 # the variable below has to be set according to the output of
 # sysconfig.get_config_var('SOABI') on the target, which allows python
@@ -65,6 +65,43 @@ set(PYTHON_LIBRARIES ${QNX_TARGET}/${CPUVARDIR}/usr/lib)
 set(PYTHONLIBS_FOUND)
 set(PYTHON_MODULE_EXTENSION .cpython-38.so)
 set(PYTHON_IS_DEBUG FALSE)
+
+#
+# PYTHON_ADD_LIBRARY (<name> [STATIC|SHARED|MODULE] src1 src2 ... srcN)
+# It is used to build modules for python.
+#
+function (python3_add_library name)
+  cmake_parse_arguments (PARSE_ARGV 2 PYTHON_ADD_LIBRARY "STATIC;SHARED;MODULE;WITH_SOABI" "" "")
+
+  if (PYTHON_ADD_LIBRARY_STATIC)
+    set (type STATIC)
+  elseif (PYTHON_ADD_LIBRARY_SHARED)
+    set (type SHARED)
+  else()
+    set (type MODULE)
+  endif()
+  
+  add_library (${name} ${type} ${PYTHON_ADD_LIBRARY_UNPARSED_ARGUMENTS})
+  
+  include_directories(${PYTHON_INCLUDE_DIR})
+  
+  get_property (type TARGET ${name} PROPERTY TYPE)
+
+  if (type STREQUAL "MODULE_LIBRARY")
+    target_link_libraries (${name} PRIVATE ${PYTHON_LIBRARY})
+    # customize library name to follow module name rules
+    set_property (TARGET ${name} PROPERTY PREFIX "")
+    if (PYTHON_ADD_LIBRARY_WITH_SOABI AND PYTHON_SOABI)
+      set_property (TARGET ${name} PROPERTY SUFFIX ".${PYTHON_MODULE_EXTENSION}")
+    endif()
+  else()
+    if (PYTHON_ADD_LIBRARY_WITH_SOABI)
+      message (AUTHOR_WARNING "Find${prefix}: Option `WITH_SOABI` is only supported for `MODULE` library type.")
+    endif()
+    target_link_libraries (${name} PRIVATE ${PYTHON_LIBRARY})
+  endif()
+endfunction()
+
 #######################################################################
 set(Eigen3_INCLUDE_DIRS     ${CMAKE_INSTALL_PREFIX}/include)
 set(EIGEN3_FOUND TRUE)

@@ -29,7 +29,8 @@ build(){
             -DCMAKE_TOOLCHAIN_FILE="${PWD}/platform/qnx.nto.toolchain.cmake" \
             -DBUILD_TESTING:BOOL="OFF" \
             -DCMAKE_BUILD_TYPE="Release" \
-            -DTHIRDPARTY=FORCE
+            -DTHIRDPARTY=FORCE \
+            --no-warn-unused-cli
 }
 
 # Set this variable according to the path of package on target

@@ -21,7 +21,8 @@ build(){
     echo "CPUVARDIR set to ${CPUVARDIR}"
     export CPUVARDIR CPUVAR
     export ARCH=${CPU}
-
+    export WORKSPACE=${PWD}
+    
     colcon build --merge-install --cmake-force-configure \
         --build-base=build/${CPUVARDIR} \
         --install-base=install/${CPUVARDIR} \
@@ -31,6 +32,8 @@ build(){
             -DCMAKE_BUILD_TYPE="Release" \
             -DTHIRDPARTY=FORCE \
             --no-warn-unused-cli
+
+    
 }
 
 # Set this variable according to the path of package on target

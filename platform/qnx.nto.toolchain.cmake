@@ -110,7 +110,8 @@ set(EIGEN3_FOUND TRUE)
 #######################################################################
 # Search paths for dependencies
 #######################################################################
-set(CMAKE_FIND_ROOT_PATH ${CMAKE_INSTALL_PREFIX};${QNX_TARGET};${QNX_TARGET}/${CPUVARDIR})
+message("workspace: $ENV{WORKSPACE}")
+set(CMAKE_FIND_ROOT_PATH ${CMAKE_INSTALL_PREFIX};${QNX_TARGET};${QNX_TARGET}/${CPUVARDIR};$ENV{WORKSPACE}/install/$ENV{CPUVARDIR})
 
 # Do not include runtime paths in libraries because they will be
 # incorrect since on target they will be different than on host

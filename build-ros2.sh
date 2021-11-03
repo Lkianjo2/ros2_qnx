@@ -21,7 +21,8 @@ build(){
     echo "CPUVARDIR set to ${CPUVARDIR}"
     export CPUVARDIR CPUVAR
     export ARCH=${CPU}
-
+    export WORKSPACE=${PWD}
+    
     colcon build --merge-install --cmake-force-configure \
         --build-base=build/${CPUVARDIR} \
         --install-base=install/${CPUVARDIR} \

@@ -108,6 +108,7 @@ stages:
 
 include:
   - template: 'Workflows/MergeRequest-Pipelines.gitlab-ci.yml'
+  - template: 'Workflows/Branch-Pipelines.gitlab-ci.yml'
 
 Build x86_64 QNX 7.1:
   image: ubuntu:focal

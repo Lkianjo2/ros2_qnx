@@ -23,7 +23,7 @@ build(){
     export ARCH=${CPU}
     export WORKSPACE=${PWD}
     
-    colcon build --merge-install --cmake-force-configure \
+    colcon build --merge-install --log-level debug --cmake-force-configure --packages-up-to builtin_interfaces \
         --build-base=build/${CPUVARDIR} \
         --install-base=install/${CPUVARDIR} \
         --cmake-args \
@@ -31,7 +31,8 @@ build(){
             -DBUILD_TESTING:BOOL="OFF" \
             -DCMAKE_BUILD_TYPE="Release" \
             -DTHIRDPARTY=FORCE \
-            --no-warn-unused-cli
+            --no-warn-unused-cli \
+            -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON
 }
 
 # Set this variable according to the path of package on target

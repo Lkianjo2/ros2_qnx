@@ -23,7 +23,7 @@ build(){
     export ARCH=${CPU}
     export WORKSPACE=${PWD}
     
-    colcon build --merge-install --log-level debug --cmake-force-configure --packages-up-to builtin_interfaces \
+    colcon build --merge-install ---event-handlers console_direct+ --cmake-force-configure --packages-up-to builtin_interfaces \
         --build-base=build/${CPUVARDIR} \
         --install-base=install/${CPUVARDIR} \
         --cmake-args \

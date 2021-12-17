@@ -63,6 +63,7 @@ set(PYTHON_INCLUDE_DIR
   ${QNX_TARGET}/usr/include/${CPUVARDIR}/python3.8
   ${QNX_TARGET}/usr/include/python3.8
   ${NUMPY_INSTALL_DIR}/numpy/core/include)
+set(PYTHON_INCLUDE_DIRS PYTHON_INCLUDE_DIR)
 set(PYTHON_LIBRARY ${QNX_TARGET}/${CPUVARDIR}/usr/lib/libpython3.8.so)
 set(PYTHON_LIBRARIES ${QNX_TARGET}/${CPUVARDIR}/usr/lib)
 set(PYTHONLIBS_FOUND)

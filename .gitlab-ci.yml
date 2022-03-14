@@ -78,7 +78,7 @@ stages:
       echo "Downloading ROS2 Source ..."
       mkdir -p ~/ros2_${ROS_DISTRO}/src
       cd ~/ros2_${ROS_DISTRO}
-      wget https://raw.githubusercontent.com/ros2/ros2/${ROS_DISTRO}/ros2.repos
+      wget https://raw.githubusercontent.com/ros2/ros2/foxy-release/ros2.repos
       vcs import src < ros2.repos
       cd ~/ros2_${ROS_DISTRO}
       rsync -haz "$CI_PROJECT_DIR/" .

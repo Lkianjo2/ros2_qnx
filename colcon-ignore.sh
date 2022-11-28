@@ -34,3 +34,5 @@ touch src/ros2/tinyxml2_vendor/COLCON_IGNORE
 echo 'Ignoring yaml_cpp_vendor'
 touch src/ros2/yaml_cpp_vendor/COLCON_IGNORE
 
+echo 'Ignoring orocos_kdl_vendor'
+touch src/ros2/orocos_kdl_vendor/COLCON_IGNORE

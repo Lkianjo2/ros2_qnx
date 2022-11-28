@@ -44,7 +44,8 @@ def scan_file(path):
       if "</package>" in line:
          
          for dep in needs_vendor:
-            content.insert(prev, "  <build_depend>" + dep + "_vendor" + "</build_depend>\n")
+            if dep not in has_vendor:
+               content.insert(prev, "  <build_depend>" + dep + "_vendor" + "</build_depend>\n")
 
          global verbose
          if needs_vendor:

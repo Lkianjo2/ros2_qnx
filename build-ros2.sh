@@ -22,7 +22,9 @@ build(){
     export CPUVARDIR CPUVAR
     export ARCH=${CPU}
     export WORKSPACE=${PWD}
-    
+    export INSTALL_BASE=${PWD}/install/${CPUVARDIR}
+    export PROJECT_ROOT=${PWD}
+
     colcon build --merge-install --cmake-force-configure \
         --build-base=build/${CPUVARDIR} \
         --install-base=install/${CPUVARDIR} \

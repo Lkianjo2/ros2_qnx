@@ -87,14 +87,13 @@ stages:
       echo "Downloading QNX SDP ..."  
       ~/qnxinstall/qnxsoftwarecenter/qnxsoftwarecenter_clt -mirror -cleanInstall -destination ~/qnx710 -installBaseline com.qnx.qnx710 -myqnx.user="$MYQNX_USER" -myqnx.password="$MYQNX_PASSWORD"      
     - |
-      echo "Downloading ROS2 Source ..."  
-      mkdir -p ~/ros2_rolling/src
-      cd ~/ros2_rolling
-      wget https://raw.githubusercontent.com/ros2/ros2/master/ros2.repos
-      vcs import src < ros2.repos
-      echo "Copying QNX Dependency Build Files ..."  
+      mkdir ~/ros2_rolling
+      echo "Copying QNX Dependency Build Files ..."
       cd ~/ros2_rolling
       rsync -haz "$CI_PROJECT_DIR/" .
+      mkdir -p ~/ros2_rolling/src
+      vcs import src < ros2.repos
+      ./patch.sh
       mkdir -p src/qnx_deps
       vcs import src/qnx_deps < qnx_deps.repos
   script:

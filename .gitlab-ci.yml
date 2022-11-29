@@ -88,13 +88,12 @@ stages:
       export DDSCONF_EXE=$(find ~/cyclonedds -type f -name ddsconf)
       export IDLC_EXE=$(find ~/cyclonedds -type f -name idlc)
     - |
-      echo "Downloading ROS2 Source ..."
-      mkdir -p ~/ros2_${ROS_DISTRO}/src
-      cd ~/ros2_${ROS_DISTRO}
-      wget https://raw.githubusercontent.com/ros2/ros2/${ROS_DISTRO}/ros2.repos
-      vcs import src < ros2.repos
+      mkdir -p ~/ros2_${ROS_DISTRO}
       cd ~/ros2_${ROS_DISTRO}
       rsync -haz "$CI_PROJECT_DIR/" .
+      mkdir -p ~/ros2_${ROS_DISTRO}/src
+      cd ~/ros2_${ROS_DISTRO}
+      vcs import src < ros2.repos
       mkdir -p src/qnx_deps
       vcs import src/qnx_deps < qnx_deps.repos
   script:

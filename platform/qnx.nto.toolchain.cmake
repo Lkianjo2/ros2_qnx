@@ -55,19 +55,19 @@ set(THREADS_PTHREAD_ARG "0" CACHE STRING "Result from TRY_RUN" FORCE)
 # the variable below has to be set according to the output of
 # sysconfig.get_config_var('SOABI') on the target, which allows python
 # extension files to be found.
-set(PYTHON_SOABI cpython-38)
+set(PYTHON_SOABI cpython-311)
 # find the host python then override the include and library directories to link against the target cross compiled binaries
-find_package(PythonInterp 3.8 REQUIRED)
-set(NUMPY_INSTALL_DIR ${CMAKE_INSTALL_PREFIX}/usr/lib/python3.8/site-packages)
+find_package(PythonInterp 3.11 REQUIRED)
+set(NUMPY_INSTALL_DIR ${CMAKE_INSTALL_PREFIX}/usr/lib/python3.11/site-packages)
 set(PYTHON_INCLUDE_DIR
-  ${QNX_TARGET}/usr/include/${CPUVARDIR}/python3.8
-  ${QNX_TARGET}/usr/include/python3.8
+  ${QNX_TARGET}/usr/include/${CPUVARDIR}/python3.11
+  ${QNX_TARGET}/usr/include/python3.11
   ${NUMPY_INSTALL_DIR}/numpy/core/include)
 set(PYTHON_INCLUDE_DIRS PYTHON_INCLUDE_DIR)
-set(PYTHON_LIBRARY ${QNX_TARGET}/${CPUVARDIR}/usr/lib/libpython3.8.so)
+set(PYTHON_LIBRARY ${QNX_TARGET}/${CPUVARDIR}/usr/lib/libpython3.11.so)
 set(PYTHON_LIBRARIES ${QNX_TARGET}/${CPUVARDIR}/usr/lib)
 set(PYTHONLIBS_FOUND)
-set(PYTHON_MODULE_EXTENSION .cpython-38.so)
+set(PYTHON_MODULE_EXTENSION .cpython-311.so)
 set(PYTHON_IS_DEBUG FALSE)
 #######################################################################
 set(Eigen3_INCLUDE_DIRS     ${CMAKE_INSTALL_PREFIX}/include)
